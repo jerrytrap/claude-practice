@@ -15,6 +15,7 @@
 # 검사
 - `python3 -m unittest test_todo.py` — add_item/mark_done/list_items 동작 검증
 - 수동 확인: `python3 todo.py` 실행 후 `add`, `done`, `list`, `list --all` 입력해 동작 확인
+- 수동 확인: `add`로 항목을 추가한 뒤 `quit`으로 종료하고 `python3 todo.py`를 다시 실행해, `list --all`에 방금 추가한 항목과 `done` 상태가 그대로 유지되는지 확인 (재시작 후 영속성 확인)
 
 ## Agent skills
 
