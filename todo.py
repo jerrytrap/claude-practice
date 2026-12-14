@@ -20,6 +20,15 @@ def load_items(path):
             raise ValueError(
                 f"{path}의 형식이 올바르지 않습니다: 각 항목은 id/text/done을 모두 가져야 합니다"
             )
+        if (
+            not isinstance(item["id"], int)
+            or isinstance(item["id"], bool)
+            or not isinstance(item["text"], str)
+            or not isinstance(item["done"], bool)
+        ):
+            raise ValueError(
+                f"{path}의 형식이 올바르지 않습니다: id는 정수, text는 문자열, done은 불리언이어야 합니다"
+            )
     return data
 
 
