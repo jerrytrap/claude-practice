@@ -51,6 +51,13 @@ class TodoTest(unittest.TestCase):
 
         self.assertEqual([i["text"] for i in items], ["정상 입력"])
 
+    def test_add_item_strips_surrounding_whitespace(self):
+        items = []
+
+        add_item(items, "  우유 사기  ")
+
+        self.assertEqual([i["text"] for i in items], ["우유 사기"])
+
 
 if __name__ == "__main__":
     unittest.main()
