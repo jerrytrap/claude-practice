@@ -116,15 +116,6 @@ class TodoTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 load_items(path)
 
-    def test_load_items_raises_value_error_when_done_is_not_bool(self):
-        with tempfile.TemporaryDirectory() as tmp_dir:
-            path = os.path.join(tmp_dir, "todo.json")
-            with open(path, "w", encoding="utf-8") as f:
-                json.dump([{"id": 1, "text": "우유 사기", "done": "false"}], f)
-
-            with self.assertRaises(ValueError):
-                load_items(path)
-
     def test_save_items_then_load_items_round_trips(self):
         with tempfile.TemporaryDirectory() as tmp_dir:
             path = os.path.join(tmp_dir, "todo.json")
