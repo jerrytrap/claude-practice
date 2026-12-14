@@ -1,23 +1,5 @@
 """프로그램 실행 중에만 유지되는 간단한 할 일 목록. 종료하면 항목은 사라진다."""
 
-from enum import Enum
-
-
-class Command(Enum):
-    ADD = "add"
-    DONE = "done"
-    LIST = "list"
-    QUIT = "quit"
-
-    @classmethod
-    def from_str(cls, text):
-        if text in ("quit", "exit"):
-            return cls.QUIT
-        try:
-            return cls(text)
-        except ValueError:
-            return None
-
 
 def add_item(items, text):
     text = text.strip()
@@ -57,7 +39,7 @@ def print_items(items):
 
 
 def handle_add(items, arg):
-    if not arg:
+    if not arg.strip():
         print("사용법: add <내용>")
         return
     item = add_item(items, arg)
@@ -81,9 +63,9 @@ def handle_list(items, arg):
 
 
 COMMAND_HANDLERS = {
-    Command.ADD: handle_add,
-    Command.DONE: handle_done,
-    Command.LIST: handle_list,
+    "add": handle_add,
+    "done": handle_done,
+    "list": handle_list,
 }
 
 
@@ -102,13 +84,14 @@ def run():
         raw_cmd = parts[0]
         arg = parts[1] if len(parts) > 1 else ""
 
-        command = Command.from_str(raw_cmd)
-        if command is None:
-            print("알 수 없는 명령입니다. add / done / list / quit 중 하나를 입력하세요")
-        elif command is Command.QUIT:
+        if raw_cmd in ("quit", "exit"):
             break
+
+        handler = COMMAND_HANDLERS.get(raw_cmd)
+        if handler is None:
+            print("알 수 없는 명령입니다. add / done / list / quit 중 하나를 입력하세요")
         else:
-            COMMAND_HANDLERS[command](items, arg)
+            handler(items, arg)
 
 
 if __name__ == "__main__":

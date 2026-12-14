@@ -1,6 +1,6 @@
 import unittest
 
-from todo import add_item, list_items, mark_done
+from todo import COMMAND_HANDLERS, add_item, handle_add, list_items, mark_done
 
 
 class TodoTest(unittest.TestCase):
@@ -57,6 +57,16 @@ class TodoTest(unittest.TestCase):
         add_item(items, "  우유 사기  ")
 
         self.assertEqual([i["text"] for i in items], ["우유 사기"])
+
+    def test_handle_add_ignores_whitespace_only_arg(self):
+        items = []
+
+        handle_add(items, "   ")
+
+        self.assertEqual(items, [])
+
+    def test_command_handlers_cover_expected_commands(self):
+        self.assertEqual(set(COMMAND_HANDLERS.keys()), {"add", "done", "list"})
 
 
 if __name__ == "__main__":
