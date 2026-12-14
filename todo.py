@@ -2,6 +2,7 @@
 
 import json
 import os
+import sys
 
 DEFAULT_PATH = "todo.json"
 
@@ -10,7 +11,16 @@ def load_items(path):
     if not os.path.exists(path):
         return []
     with open(path, "r", encoding="utf-8") as f:
-        return json.load(f)
+        data = json.load(f)
+    if not isinstance(data, list):
+        raise ValueError(f"{path}의 형식이 올바르지 않습니다: 항목 목록이어야 합니다")
+    required_keys = {"id", "text", "done"}
+    for item in data:
+        if not isinstance(item, dict) or not required_keys.issubset(item.keys()):
+            raise ValueError(
+                f"{path}의 형식이 올바르지 않습니다: 각 항목은 id/text/done을 모두 가져야 합니다"
+            )
+    return data
 
 
 def save_items(path, items):
@@ -89,7 +99,11 @@ COMMAND_HANDLERS = {
 
 
 def run():
-    items = load_items(DEFAULT_PATH)
+    try:
+        items = load_items(DEFAULT_PATH)
+    except ValueError as e:
+        print(f"오류: {e}", file=sys.stderr)
+        sys.exit(1)
     print("명령: add <내용> / done <id> / list [--all] / quit")
     while True:
         try:

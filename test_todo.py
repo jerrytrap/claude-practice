@@ -89,6 +89,33 @@ class TodoTest(unittest.TestCase):
 
             self.assertEqual(load_items(path), [])
 
+    def test_load_items_raises_value_error_on_invalid_json(self):
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            path = os.path.join(tmp_dir, "todo.json")
+            with open(path, "w", encoding="utf-8") as f:
+                f.write("{ 이건 올바른 JSON이 아님")
+
+            with self.assertRaises(ValueError):
+                load_items(path)
+
+    def test_load_items_raises_value_error_when_not_a_list(self):
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            path = os.path.join(tmp_dir, "todo.json")
+            with open(path, "w", encoding="utf-8") as f:
+                json.dump({"id": 1, "text": "우유 사기", "done": False}, f)
+
+            with self.assertRaises(ValueError):
+                load_items(path)
+
+    def test_load_items_raises_value_error_when_item_missing_required_key(self):
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            path = os.path.join(tmp_dir, "todo.json")
+            with open(path, "w", encoding="utf-8") as f:
+                json.dump([{"id": 1, "text": "우유 사기"}], f)
+
+            with self.assertRaises(ValueError):
+                load_items(path)
+
     def test_save_items_then_load_items_round_trips(self):
         with tempfile.TemporaryDirectory() as tmp_dir:
             path = os.path.join(tmp_dir, "todo.json")
