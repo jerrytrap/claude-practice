@@ -15,3 +15,13 @@
 # 검사
 - `python3 -m unittest test_todo.py` — add_item/mark_done/list_items 동작 검증
 - 수동 확인: `python3 todo.py` 실행 후 `add`, `done`, `list`, `list --all` 입력해 동작 확인
+
+## Agent skills
+
+### Issue tracker
+
+Issues are tracked as GitHub Issues in `jerrytrap/claude-practice` via the `gh` CLI. See `docs/agents/issue-tracker.md`.
+
+### Domain docs
+
+Single-context layout (`GLOSSARY.md` + `docs/adr/` at repo root, created lazily when needed). See `docs/agents/domain.md`.
