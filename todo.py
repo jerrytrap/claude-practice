@@ -2,7 +2,8 @@
 
 
 def add_item(items, text):
-    if not text.strip():
+    text = text.strip()
+    if not text:
         return None
     new_id = len(items) + 1
     item = {"id": new_id, "text": text, "done": False}
@@ -37,6 +38,37 @@ def print_items(items):
         print(format_item(item))
 
 
+def handle_add(items, arg):
+    item = add_item(items, arg)
+    if item is None:
+        print("사용법: add <내용>")
+        return
+    print(f"추가됨: {format_item(item)}")
+
+
+def handle_done(items, arg):
+    if not arg.isdigit():
+        print("사용법: done <id>(정수)")
+        return
+    item = mark_done(items, int(arg))
+    if item is None:
+        print(f"id {arg} 항목을 찾을 수 없습니다")
+    else:
+        print(f"완료 처리됨: {format_item(item)}")
+
+
+def handle_list(items, arg):
+    show_all = arg.strip() == "--all"
+    print_items(list_items(items, show_all=show_all))
+
+
+COMMAND_HANDLERS = {
+    "add": handle_add,
+    "done": handle_done,
+    "list": handle_list,
+}
+
+
 def run():
     items = []
     print("명령: add <내용> / done <id> / list [--all] / quit")
@@ -49,31 +81,17 @@ def run():
             continue
 
         parts = line.split(maxsplit=1)
-        cmd = parts[0]
+        raw_cmd = parts[0]
         arg = parts[1] if len(parts) > 1 else ""
 
-        if cmd in ("quit", "exit"):
+        if raw_cmd in ("quit", "exit"):
             break
-        elif cmd == "add":
-            if not arg:
-                print("사용법: add <내용>")
-                continue
-            item = add_item(items, arg)
-            print(f"추가됨: {format_item(item)}")
-        elif cmd == "done":
-            if not arg.isdigit():
-                print("사용법: done <id>(정수)")
-                continue
-            item = mark_done(items, int(arg))
-            if item is None:
-                print(f"id {arg} 항목을 찾을 수 없습니다")
-            else:
-                print(f"완료 처리됨: {format_item(item)}")
-        elif cmd == "list":
-            show_all = arg.strip() == "--all"
-            print_items(list_items(items, show_all=show_all))
-        else:
+
+        handler = COMMAND_HANDLERS.get(raw_cmd)
+        if handler is None:
             print("알 수 없는 명령입니다. add / done / list / quit 중 하나를 입력하세요")
+        else:
+            handler(items, arg)
 
 
 if __name__ == "__main__":
