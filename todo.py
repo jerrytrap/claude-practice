@@ -39,10 +39,10 @@ def print_items(items):
 
 
 def handle_add(items, arg):
-    if not arg.strip():
+    item = add_item(items, arg)
+    if item is None:
         print("사용법: add <내용>")
         return
-    item = add_item(items, arg)
     print(f"추가됨: {format_item(item)}")
 
 
