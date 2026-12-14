@@ -7,6 +7,11 @@
 - 실행하지 않은 검사를 통과했다고 쓰지 않는다.
 - 기존 사용자의 변경을 지우지 않는다.
 
+## Git 규칙
+- 커밋 메시지와 PR 제목·본문은 한국어로 작성한다.
+- 커밋 메시지는 `feat: 로그인 API 추가`처럼 타입 접두사(feat, fix, refactor 등)를 붙인다.
+- PR 본문에는 변경 내용과 테스트 방법을 적는다.
+
 # 검사
 - `python3 -m unittest test_todo.py` — add_item/mark_done/list_items 동작 검증
 - 수동 확인: `python3 todo.py` 실행 후 `add`, `done`, `list`, `list --all` 입력해 동작 확인
